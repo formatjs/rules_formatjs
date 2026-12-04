@@ -5,7 +5,13 @@
   "changelog-type": "github",
   "packages": {
     ".": {
-      "package-name": "rules_formatjs"
+      "package-name": "rules_formatjs",
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "README.md"
+        }
+      ]
     }
   }
 }
