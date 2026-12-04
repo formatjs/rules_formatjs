@@ -18,7 +18,7 @@ Add `rules_formatjs` to your `MODULE.bazel`:
 <!-- x-release-please-start-version -->
 
 ```starlark
-bazel_dep(name = "rules_formatjs", version = "0.13.0")
+bazel_dep(name = "rules_formatjs", version = "0.13.1")
 ```
 
 <!-- x-release-please-end -->
