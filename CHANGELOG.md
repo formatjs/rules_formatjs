@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.13.1 (2026-12-04)
+
+## What's Changed
+* docs: update installation version to 0.13.0 by @longlho in https://github.com/formatjs/rules_formatjs/pull/136
+
+
+**Full Changelog**: https://github.com/formatjs/rules_formatjs/compare/v0.13.0...v0.13.1
+
 ## 0.13.0 (2026-11-06)
 
 ## What's Changed
