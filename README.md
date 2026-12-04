@@ -15,9 +15,13 @@ Bazel rules for [FormatJS](https://formatjs.io/) - Internationalize your web app
 
 Add `rules_formatjs` to your `MODULE.bazel`:
 
+<!-- x-release-please-start-version -->
+
 ```starlark
-bazel_dep(name = "rules_formatjs", version = "0.1.0")
+bazel_dep(name = "rules_formatjs", version = "0.13.0")
 ```
+
+<!-- x-release-please-end -->
 
 Or use a specific commit from GitHub:
 
