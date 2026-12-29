@@ -1,0 +1,63 @@
+load("@bazel_lib//lib:copy_to_directory.bzl", "copy_to_directory")
+load("@bazel_lib//lib:diff_test.bzl", "diff_test")
+load("//formatjs:defs.bzl", "formatjs_compile_catalogs")
+load(":analysis_tests.bzl", "failure_test", "single_action_test")
+
+formatjs_compile_catalogs(
+    name = "compiled",
+    srcs = [
+        "translations/de.json",
+        "translations/fr.json",
+    ],
+    ast = True,
+    format = "simple",
+    source = "source.json",
+    # The pinned CLI doesn't support --out-folder and --source-catalog yet.
+    # Remove the manual tags here and below once it does.
+    tags = ["manual"],
+)
+
+single_action_test(
+    name = "single_action_test",
+    expected_args = [
+        "compile",
+        "tests/compile_catalogs/translations/de.json",
+        "tests/compile_catalogs/translations/fr.json",
+        "--out-folder",
+        "tests/compile_catalogs/compiled",
+        "--source-catalog",
+        "tests/compile_catalogs/source.json",
+        "--format",
+        "simple",
+        "--ast",
+    ],
+    target = ":compiled",
+)
+
+formatjs_compile_catalogs(
+    name = "duplicate_names",
+    srcs = [
+        "duplicate/fr.json",
+        "translations/fr.json",
+    ],
+    tags = ["manual"],  # Fails analysis by design.
+)
+
+failure_test(
+    name = "duplicate_names_test",
+    expected_message = "would both be compiled to fr.json",
+    target = ":duplicate_names",
+)
+
+copy_to_directory(
+    name = "expected_dir",
+    srcs = glob(["expected/*.json"]),
+    root_paths = ["tests/compile_catalogs/expected"],
+)
+
+diff_test(
+    name = "compiled_test",
+    file1 = ":expected_dir",
+    file2 = ":compiled",
+    tags = ["manual"],
+)

@@ -219,6 +219,32 @@ Compile extracted messages for optimized runtime.
 - `ast` (optional): Compile to AST format for better runtime performance
 - `format` (optional): Input format (`simple`, `crowdin`, `smartling`, `transifex`)
 
+### formatjs_compile_catalogs
+
+Compile every locale into one directory with a single action. Each output keeps its
+input's file name, and the directory is named after the target.
+
+```starlark
+load("@rules_formatjs//formatjs:defs.bzl", "formatjs_compile_catalogs")
+
+formatjs_compile_catalogs(
+    name = "compiled",
+    srcs = glob(["translations/*.json"]),
+    source = ":messages",  # optional: drop translations the app no longer uses
+    ast = True,
+)
+```
+
+Requires a FormatJS CLI that supports `compile --out-folder` and
+`compile --source-catalog`.
+
+**Attributes:**
+
+- `name` (required): Target name and output directory
+- `srcs` (required): Translation JSON files with unique file names
+- `source` (optional): Source catalog; messages whose IDs it lacks are left out
+- `ast`, `format`, `skip_errors`, `pseudo_locale`, `ignore_tag` (optional): Same as `formatjs_compile`
+
 ### formatjs_verify
 
 Verify that translations are complete and correctly formatted.
