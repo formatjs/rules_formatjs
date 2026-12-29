@@ -1,0 +1,12 @@
+{
+  "greeting": [
+    {
+      "type": 0,
+      "value": "Hallo "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ]
+}

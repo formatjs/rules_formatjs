@@ -5,6 +5,7 @@ exports_files([
     "collector.bzl",
     "extract.bzl",
     "compile.bzl",
+    "compile_catalogs.bzl",
     "aggregate.bzl",
     "verify.bzl",
 ])

@@ -1,0 +1,18 @@
+{
+  "farewell": [
+    {
+      "type": 0,
+      "value": "Au revoir"
+    }
+  ],
+  "greeting": [
+    {
+      "type": 0,
+      "value": "Bonjour "
+    },
+    {
+      "type": 1,
+      "value": "name"
+    }
+  ]
+}
